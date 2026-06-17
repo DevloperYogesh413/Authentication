@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="card">
+    <h1>Welcome back, {{ user.username }}</h1>
+    <p>Here is your account overview for Shopping Mart. Use the dashboard to manage orders, view account details, and navigate quickly.</p>
+    <div class="dashboard-grid">
+      <div class="overview-card">
+        <strong>Active account</strong>
+        <span>Yes</span>
+        <p class="small-text">Your session is secure and authenticated.</p>
+      </div>
+      <div class="overview-card">
+        <strong>User</strong>
+        <span>{{ user.username }}</span>
+      </div>
+      <div class="overview-card">
+        <strong>Email</strong>
+        <span>{{ user.email|default:'Not provided' }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Next steps</h3>
+    <ul>
+      <li>Browse products and add items to your cart.</li>
+      <li>Protect your account with a strong password.</li>
+      <li>Use logout when done to keep your session secure.</li>
+    </ul>
+  </section>
+{% endblock %}
