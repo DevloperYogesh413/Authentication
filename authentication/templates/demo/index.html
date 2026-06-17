@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <p class="small-text">Online Shopping Mart</p>
+      <h1>Secure login and fast checkout for your shopping experience.</h1>
+      <p>Browse products, manage your account, and keep your profile safe with built-in authentication. Start by signing in or creating a new account.</p>
+      <div class="button-group">
+        {% if user.is_authenticated %}
+          <a class="button primary" href="{% url 'dashboard' %}">Go to Dashboard</a>
+        {% else %}
+          <a class="button primary" href="{% url 'signup' %}">Create account</a>
+          <a class="button outline" href="{% url 'login' %}">Login</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="card">
+      <h3>Why choose Shopping Mart?</h3>
+      <p>Easy authentication, store account protection, and fast access to your order history. We use Django’s built-in auth system for secure password handling and session management.</p>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Secure signup</h3>
+          <p>Passwords are hashed and validated automatically.</p>
+        </div>
+        <div class="card">
+          <h3>Quick login</h3>
+          <p>Login with email and password to access your dashboard immediately.</p>
+        </div>
+        <div class="card">
+          <h3>Protected dashboard</h3>
+          <p>Dashboard pages require authentication, so only signed-in users can view them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
